@@ -1,0 +1,15 @@
+{
+  "name": "pvp-draft",
+  "version": "2.0.0",
+  "description": "Minecraft-style real-time 1v1 PvP mode ban draft",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "test:unit": "node tests/rooms.test.js && node tests/game.test.js && node tests/security.test.js",
+    "test:reconnect": "node tests/reconnect.test.js",
+    "test": "npm run test:unit && node scripts/run-integration.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
