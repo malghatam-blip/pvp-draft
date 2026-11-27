@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PVP DRAFT — Minecraft 1v1 Mode Ban</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/animations.css">
+<link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body data-theme="overworld">
+
+<div class="bg"></div>
+<div class="portal"></div>
+<canvas id="fx"></canvas>
+<div class="cursor-dot" id="cursorDot" hidden></div>
+<header>
+  <div class="logo">⚔ PVP DRAFT</div>
+  <div class="hdr-actions">
+    <button class="btn sm ghost" id="fsBtn" type="button" title="Fullscreen">⛶</button>
+    <div class="hdr-wrap">
+      <button class="btn sm ghost" id="sndBtn" type="button">🔊</button>
+      <div class="sound-panel" id="soundPanel">
+        <label>SFX <input type="range" id="volSfx" min="0" max="100" value="70"></label>
+        <label>Music <input type="range" id="volMusic" min="0" max="100" value="35"></label>
+        <label>Ambient <input type="range" id="volAmb" min="0" max="100" value="25"></label>
+      </div>
+    </div>
+    <button class="btn sm ghost" id="themeBtn" type="button">THEME</button>
+  </div>
+</header>
+<div id="fileWarn" class="warn hidden">⚠️ Opened as a file. Multiplayer needs the server.<br>Run <code>npm start</code> then open <code>http://localhost:3000</code></div>
+<section id="landing" class="panel">
+  <h1>1V1 MODE BAN</h1>
+  <p class="muted">Ban six modes. Last mode standing is the arena.</p>
+  <input id="name" placeholder="YOUR IN-GAME NAME" maxlength="16" autocomplete="nickname">
+  <div class="muted" style="margin-top:12px">Ban timer (host)</div>
+  <div class="settings-row" id="banPick">
+    <button type="button" class="chip" data-s="10">10s</button>
+    <button type="button" class="chip" data-s="15">15s</button>
+    <button type="button" class="chip on" data-s="30">30s</button>
+    <button type="button" class="chip" data-s="60">60s</button>
+  </div>
+  <div class="row"><button class="btn breathe" id="create" type="button">⚔ Create room</button></div>
+  <div class="muted" style="margin:18px 0 6px">— or join —</div>
+  <div class="row">
+    <input id="code" placeholder="ROOM CODE OR INVITE LINK" maxlength="512" style="flex:2 1 130px;text-align:center;letter-spacing:3px">
+    <button class="btn ghost" id="join" type="button">Join</button>
+  </div>
+</section>
+<section id="lobby" class="panel hidden">
+  <h1>ROOM <span id="roomCode"></span></h1>
+  <div class="row">
+    <button class="btn ghost sm" id="copyCode" type="button">Copy code</button>
+    <button class="btn ghost sm" id="copyLink" type="button">Copy link</button>
+  </div>
+  <div class="players" id="players"></div>
+  <div class="muted" id="lobbyMsg">Waiting…</div>
+  <div id="hostSettings" class="hidden">
+    <div class="muted">Ban timer</div>
+    <div class="settings-row" id="banPickLobby">
+      <button type="button" class="chip" data-s="10">10s</button>
+      <button type="button" class="chip" data-s="15">15s</button>
+      <button type="button" class="chip" data-s="30">30s</button>
+      <button type="button" class="chip" data-s="60">60s</button>
+    </div>
+  </div>
+  <div class="row"><button class="btn breathe" id="ready" type="button">Press READY</button></div>
+  <div class="row"><button class="btn ghost sm" id="leave" type="button">Leave room</button></div>
+</section>
+<section id="coin" class="panel hidden">
+  <h1>COIN TOSS</h1>
+  <div class="coin-stage coin-zoom" id="coinStage">
+    <div class="coin" id="coinEl">
+      <div class="coin-face a"><span class="glyph">P1</span></div>
+      <div class="coin-face b"><span class="glyph">P2</span></div>
+    </div>
+  </div>
+  <div class="coin-title" id="coinMsg">Tossing the gold…</div>
+  <div class="players" id="coinPlayers"></div>
+</section>
+<section id="countdown" class="panel hidden">
+  <h1>DRAFT STARTING</h1>
+  <div class="cd-wrap">
+    <div class="cd-num" id="cdNum">3</div>
+    <div class="cd-sub" id="cdSub">Get ready to ban</div>
+  </div>
+</section>
+<section id="ban" class="panel hidden">
+  <h1>BAN PHASE</h1>
+  <div class="turn-banner" id="turn"></div>
+  <div id="lastChance" class="last-chance hidden">⚠ LAST CHANCE — only two modes left</div>
+  <div class="timer" id="timer">30s</div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="muted" id="prog"></div>
+  <div class="modes" id="modes"></div>
+</section>
+<section id="final" class="panel hidden">
+  <h1>CHAMPION MODE</h1>
+  <div style="text-align:center;position:relative">
+    <div class="final-icon" id="finalIcon"></div>
+    <div class="final-mode" id="finalName"></div>
+    <p class="muted">The arena has been chosen</p>
+    <div class="final-players" id="finalPlayers"></div>
+  </div>
+  <div class="row">
+    <button class="btn breathe" id="rematch" type="button">Rematch</button>
+    <button class="btn ghost" id="leave2" type="button">Leave</button>
+  </div>
+</section>
+<div id="toast" class="toast hidden"></div>
+
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>
